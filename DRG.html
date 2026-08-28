@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DRG · 龙类研究集团</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #070b14;
+            --bg-secondary: #0d1425;
+            --bg-card: #111d33;
+            --gold: #c9a84c;
+            --gold-light: #e8d5a3;
+            --gold-glow: rgba(201, 168, 76, 0.25);
+            --red-accent: #8b1a1a;
+            --text-primary: #f0ece4;
+            --text-secondary: #b8b0a4;
+            --text-muted: #7a7266;
+            --border-gold: rgba(201, 168, 76, 0.3);
+            --shadow-gold: 0 0 40px rgba(201, 168, 76, 0.08);
+            --font-display: 'Cinzel', serif;
+            --font-body: 'Inter', sans-serif;
+            --nav-height: 72px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--bg-primary);
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        a:hover {
+            color: var(--gold-light);
+            text-shadow: 0 0 20px var(--gold-glow);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-light);
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            z-index: 1000;
+            background: rgba(7, 11, 20, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-gold);
+            transition: background 0.4s;
+        }
+        .navbar.scrolled {
+            background: rgba(7, 11, 20, 0.96);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+        .nav-logo .logo-icon {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .nav-logo .logo-icon::after {
+            content: '🐉';
+            font-size: 18px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .nav-logo span {
+            font-weight: 300;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            margin-left: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: rgba(201, 168, 76, 0.08);
+            padding: 4px 14px 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--border-gold);
+        }
+        .nav-status .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4caf50;
+            display: inline-block;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.4;
+                transform: scale(0.8);
+            }
+        }
+        .nav-status .status-text {
+            color: var(--text-secondary);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--gold);
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: var(--nav-height);
+            background: radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(139, 26, 26, 0.08) 0%, transparent 50%),
+                var(--bg-primary);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(201, 168, 76, 0.015) 80px, rgba(201, 168, 76, 0.015) 81px),
+                repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(201, 168, 76, 0.015) 80px, rgba(201, 168, 76, 0.015) 81px);
+            pointer-events: none;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .hero-content .badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid var(--border-gold);
+            padding: 4px 16px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            background: rgba(201, 168, 76, 0.06);
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: 4.2rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+        }
+        .hero-content h1 .gold {
+            color: var(--gold);
+        }
+        .hero-content h1 .outline {
+            color: transparent;
+            -webkit-text-stroke: 1.5px var(--gold);
+            text-stroke: 1.5px var(--gold);
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 24px;
+            border-left: 3px solid var(--gold);
+            padding-left: 20px;
+        }
+
+        .hero-content .desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 520px;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 16px;
+        }
+        .hero-stats .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .hero-stats .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1.2;
+        }
+        .hero-stats .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-emblem {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 2px solid var(--border-gold);
+            background: radial-gradient(circle at 30% 30%, rgba(201, 168, 76, 0.06), transparent 70%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 80px rgba(201, 168, 76, 0.05);
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+        .hero-emblem .dragon-icon {
+            font-size: 80px;
+            filter: drop-shadow(0 0 30px rgba(201, 168, 76, 0.2));
+        }
+        .hero-emblem .emblem-text {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            color: var(--gold);
+            margin-top: 8px;
+        }
+        .hero-emblem .emblem-sub {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+        .hero-emblem .ring {
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 168, 76, 0.1);
+            animation: spin 30s linear infinite;
+        }
+        .hero-emblem .ring:nth-child(2) {
+            inset: -24px;
+            animation-duration: 45s;
+            animation-direction: reverse;
+            border-color: rgba(201, 168, 76, 0.05);
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== SECTION COMMON ===== */
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid var(--border-gold);
+            padding: 4px 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            background: rgba(201, 168, 76, 0.04);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        .section-title .gold {
+            color: var(--gold);
+        }
+
+        .section-sub {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 640px;
+            line-height: 1.8;
+        }
+
+        .section-divider {
+        width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 20px 0 28px;
+            opacity: 0.5;
+        }
+
+        /* ===== ABOUT ===== */
+        #about {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-gold);
+            border-bottom: 1px solid var(--border-gold);
+        }
+        #about .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        #about .about-text p {
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+        #about .about-text .highlight {
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .about-tags .tag {
+            background: rgba(201, 168, 76, 0.08);
+            border: 1px solid var(--border-gold);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+        .about-tags .tag .icon {
+            margin-right: 6px;
+        }
+
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: var(--shadow-gold);
+        }
+        .about-card .card-title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .about-card .card-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.06);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .about-card .card-item:last-child {
+            border-bottom: none;
+        }
+        .about-card .card-item .label {
+            color: var(--text-muted);
+        }
+        .about-card .card-item .value {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        .about-card .card-item .value .status-badge {
+            display: inline-block;
+            font-size: 0.6rem;
+            background: rgba(76, 175, 80, 0.15);
+            color: #4caf50;
+            padding: 2px 10px;
+            border-radius: 12px;
+            margin-left: 8px;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        /* ===== PUBLICATIONS ===== */
+        #publications {
+            background: var(--bg-primary);
+        }
+        .pub-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .pub-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 28px 24px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: var(--shadow-gold);
+        }
+        .pub-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(201, 168, 76, 0.08);
+        }
+        .pub-card .pub-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .pub-card h3 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: 1px;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+        .pub-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .pub-card .pub-link {
+            font-size: 0.8rem;
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+        .pub-card .pub-link:hover {
+            border-color: var(--gold);
+        }
+
+        /* ===== FORCES ===== */
+        #forces {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-gold);
+            border-bottom: 1px solid var(--border-gold);
+        }
+        .forces-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .forces-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: var(--shadow-gold);
+        }
+        .forces-block .block-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .forces-block .block-title .emoji {
+            font-size: 1.4rem;
+        }
+        .forces-block .block-sub {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+            padding-bottom: 14px;
+        }
+        .force-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.04);
+        }
+        .force-item:last-child {
+            border-bottom: none;
+        }
+        .force-item .force-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+        .force-item .force-name .acronym {
+            color: var(--gold);
+            font-weight: 600;
+            margin-right: 6px;
+        }
+        .force-item .force-status {
+            font-size: 0.65rem;
+            padding: 3px 12px;
+            border-radius: 12px;
+            background: rgba(76, 175, 80, 0.12);
+            color: #4caf50;
+            border: 1px solid rgba(76, 175, 80, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .force-item .force-status .dot-sm {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #4caf50;
+            display: inline-block;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        .force-item .force-status.standby {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+            border-color: rgba(255, 193, 7, 0.15);
+        }
+        .force-item .force-status.standby .dot-sm {
+            background: #ffc107;
+        }
+
+        /* ===== BELIEFS ===== */
+        #beliefs {
+            background: var(--bg-primary);
+        }
+        .beliefs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .belief-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: var(--shadow-gold);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .belief-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(201, 168, 76, 0.06);
+        }
+        .belief-card .belief-icon {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 16px;
+        }
+        .belief-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .belief-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ===== CTA ===== */
+        #cta {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-gold);
+            padding: 80px 0;
+            text-align: center;
+        }
+        #cta .cta-content {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        #cta .cta-content h2 {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+        #cta .cta-content h2 .gold {
+            color: var(--gold);
+        }
+        #cta .cta-content p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 32px;
+        }
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: 1px solid var(--border-gold);
+            background: transparent;
+            color: var(--gold);
+            cursor: pointer;
+            font-family: var(--font-body);
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--bg-primary);
+            border-color: var(--gold);
+        }
+        .btn-primary:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+            color: var(--bg-primary);
+            box-shadow: 0 0 40px rgba(201, 168, 76, 0.2);
+        }
+        .btn-outline {
+            border-color: var(--border-gold);
+            color: var(--text-secondary);
+        }
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(201, 168, 76, 0.04);
+        }
+
+        .cta-links {
+            margin-top: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            font-size: 0.85rem;
+        }
+        .cta-links a {
+            color: var(--text-muted);
+            border-bottom: 1px dashed var(--border-gold);
+            padding-bottom: 2px;
+        }
+        .cta-links a:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border-gold);
+            padding: 32px 0;
+            text-align: center;
+        }
+        footer .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        footer .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+        footer .footer-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--border-gold);
+            margin: 4px 0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content .desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-content .subtitle {
+                border-left: none;
+                padding-left: 0;
+                border-top: 2px solid var(--gold);
+                padding-top: 12px;
+                display: inline-block;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .hero-visual {
+                order: -1;
+            }
+            .hero-emblem {
+                width: 200px;
+                height: 200px;
+            }
+            .hero-emblem .dragon-icon {
+                font-size: 50px;
+            }
+            .hero-emblem .emblem-text {
+                font-size: 1rem;
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .about-grid,
+            .forces-grid {
+                grid-template-columns: 1fr;
+            }
+            .pub-grid,
+            .beliefs-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: rgba(7, 11, 20, 0.98);
+                backdrop-filter: blur(16px);
+                flex-direction: column;
+                padding: 32px 24px;
+                gap: 20px;
+                transform: translateY(-120%);
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                border-bottom: 1px solid var(--border-gold);
+                align-items: stretch;
+                text-align: center;
+            }
+            .nav-links.open {
+                transform: translateY(0);
+            }
+            .nav-toggle {
+                display: flex;
+            }
+            .nav-status {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .hero-content .subtitle {
+                font-size: 0.95rem;
+                letter-spacing: 3px;
+            }
+            .hero-stats {
+                gap: 24px;
+                flex-wrap: wrap;
+            }
+            .hero-stats .stat-number {
+                font-size: 1.6rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+            .pub-grid,
+            .beliefs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pub-card,
+            .belief-card,
+            .forces-block,
+            .about-card {
+                padding: 20px;
+            }
+
+            #cta .cta-content h2 {
+                font-size: 2rem;
+            }
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.8rem;
+            }
+            .cta-links {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+            }
+            .hero-emblem {
+                width: 150px;
+                height: 150px;
+            }
+            .hero-emblem .dragon-icon {
+                font-size: 38px;
+            }
+            .hero-emblem .emblem-text {
+                font-size: 0.8rem;
+                letter-spacing: 3px;
+            }
+            .hero-emblem .emblem-sub {
+                font-size: 0.5rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .forces-block .block-title {
+                font-size: 1rem;
+            }
+            .force-item {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .force-item .force-status {
+                font-size: 0.6rem;
+                padding: 2px 10px;
+            }
+        }
+
+        /* ===== UTILITY ===== */
+        .text-gold {
+            color: var(--gold);
+        }
+        .text-muted {
+            color: var(--text-muted);
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 {
+            transition-delay: 0.1s;
+        }
+        .delay-2 {
+            transition-delay: 0.2s;
+        }
+        .delay-3 {
+            transition-delay: 0.3s;
+        }
+        .delay-4 {
+            transition-delay: 0.4s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="主导航">
+        <div class="container">
+            <a href="#" class="nav-logo" aria-label="DRG 首页">
+                <span class="logo-icon"></span>
+                DRG
+                <span>· 龙类研究集团</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">关于</a></li>
+                <li><a href="#publications">出版物</a></li>
+                <li><a href="#forces">力量</a></li>
+                <li><a href="#beliefs">信念</a></li>
+                <li><a href="#cta">赞助</a></li>
+                <li class="nav-status">
+                    <span class="dot"></span>
+                    <span class="status-text">全球网络 · 在线</span>
+                </li>
+            </ul>
+
+            <button class="nav-toggle" id="navToggle" aria-label="切换菜单" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="badge">✦ 独立研究组织</div>
+                    <h1>
+                        <span class="outline">DRAGON</span><br />
+                        <span class="gold">RESEARCH</span><br />
+                        <span class="gold">GROUP</span>
+                    </h1>
+                    <div class="subtitle">龙类研究集团 · 全球独立</div>
+                    <p class="desc">
+                        我们在全球地区开展龙类习性研究、伤病龙救助和临时收容工作，
+                        致力于让人类与龙更和谐地共存。
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="130">0</span>
+                            <span class="stat-label">覆盖国家</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="2400">0</span>
+                            <span class="stat-label">救助龙类</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="86">0</span>
+                            <span class="stat-label">科研团队</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-emblem">
+                        <span class="ring"></span>
+                        <span class="ring"></span>
+                        <span class="dragon-icon">🐉</span>
+                        <span class="emblem-text">DRG</span>
+                        <span class="emblem-sub">龙族由我们守护</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text fade-up">
+                    <span class="section-label">⟡ 关于我们</span>
+                    <h2 class="section-title">
+                        独立 · 全球 · <span class="gold">龙族守护</span>
+                    </h2>
+                    <div class="section-divider"></div>
+                    <p>
+                        <span class="highlight">DRG</span> 是一个完全独立的龙类研究团体，
+                        总部位于北美洲北部 —— 加拿大群岛。
+                        我们不属于任何国家、地区或部落，以纯粹的科研与保护使命驱动。
+                    </p>
+                    <p>
+                        我们在全球范围内开展<span class="highlight">龙类习性研究</span>、
+                        <span class="highlight">伤病龙救助</span>和
+                        <span class="highlight">临时收容</span>工作，
+                        致力于搭建人类与龙之间和谐共存的桥梁。
+                    </p>
+                    <div class="about-tags">
+                        <span class="tag"><span class="icon">🌍</span> 全球覆盖</span>
+                        <span class="tag"><span class="icon">🏔️</span> 极地总部</span>
+                        <span class="tag"><span class="icon">🛡️</span> 独立运营</span>
+                        <span class="tag"><span class="icon">🤝</span> 自愿协议</span>
+                    </div>
+                </div>
+
+                <div class="about-card fade-up delay-1">
+                    <div class="card-title">⚡ 组织状态</div>
+                    <div class="card-item">
+                        <span class="label">总部</span>
+                        <span class="value">加拿大群岛 · 北极圈</span>
+                    </div>
+                    <div class="card-item">
+                        <span class="label">性质</span>
+                        <span class="value">独立研究团体</span>
+                    </div>
+                    <div class="card-item">
+                        <span class="label">全球网络</span>
+                        <span class="value">在线 <span class="status-badge">● 活跃</span></span>
+                    </div>
+                    <div class="card-item">
+                        <span class="label">救助协议</span>
+                        <span class="value">全球自愿组织</span>
+                    </div>
+                    <div class="card-item">
+                        <span class="label">儿童项目</span>
+                        <span class="value">专属龙类玩具 ✓</span>
+                    </div>
+                    <div class="card-item" style="border-bottom: none; padding-top: 14px; margin-top: 4px; border-top: 1px solid rgba(201,168,76,0.08);">
+                        <span class="label">信任指数</span>
+                        <span class="value" style="color: var(--gold);">✦✦✦✦✦ 全球信赖</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PUBLICATIONS ===== -->
+    <section id="publications">
+        <div class="container">
+            <div class="fade-up">
+                <span class="section-label">📘 出版物</span>
+                <h2 class="section-title">学术 · 传播 · <span class="gold">影响力</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-sub">
+                    我们通过出版物和论坛分享研究成果，推动龙类保护与人类共识。
+                </p>
+            </div>
+
+            <div class="pub-grid">
+                <div class="pub-card fade-up delay-1">
+                    <span class="pub-icon">📖</span>
+                    <h3>《北极龙类学报》</h3>
+                    <p>DRG 核心学术期刊，收录全球龙类习性研究最新成果，线下实体店在售。</p>
+                    <a href="#" class="pub-link">了解详情 →</a>
+                </div>
+                <div class="pub-card fade-up delay-2">
+                    <span class="pub-icon">💬</span>
+                    <h3>龙类保护论坛</h3>
+                    <p>全球研究者与爱好者的交流平台，分享龙类保护经验与最新发现。</p>
+                    <a href="#" class="pub-link">httyG://protect%.tokh →</a>
+                </div>
+                <div class="pub-card fade-up delay-3">
+                    <span class="pub-icon">🧸</span>
+                    <h3>儿童龙类玩具</h3>
+                    <p>专属设计的龙类玩具系列，寓教于乐，培养下一代龙类守护者。</p>
+                    <a href="#" class="pub-link">httyG://toykey%.tokh →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FORCES ===== -->
+    <section id="forces">
+        <div class="container">
+            <div class="fade-up">
+                <span class="section-label">⚔️ 全球力量</span>
+                <h2 class="section-title">极地 · 全球 · <span class="gold">响应网络</span></h2>
+                <div class="section-divider"></div>
+                <p class="section-sub">
+                    DRG 拥有全球级力量体系，覆盖极地与全球范围，全天候响应。
+                </p>
+            </div>
+
+            <div class="forces-grid">
+                <!-- 极地方面 -->
+                <div class="forces-block fade-up delay-1">
+                    <div class="block-title">
+                        <span class="emoji">❄️</span> 极地方面
+                    </div>
+                    <div class="block-sub">Polar Division · 北极圈行动</div>
+
+                    <div class="force-item">
+                        <span class="force-name"><span class="acronym">PSG</span> 极地安全小组</span>
+                        <span class="force-status"><span class="dot-sm"></span> 执勤中</span>
+                    </div>
+                    <div class="force-item">
+                        <span class="force-name"><span class="acronym">PW</span> 极地守望队</span>
+                        <span class="force-status"><span class="dot-sm"></span> 守望中</span>
+                    </div>
+                    <div class="force-item">
+                        <span class="force-name"><span class="acronym">PRU</span> 极地响应组</span>
+                        <span class="force-status standby"><span class="dot-sm"></span> 待命</span>
+                    </div>
+                </div>
+
+                <!-- 全球方面 -->
+                <div class="forces-block fade-up delay-2">
+                    <div class="block-title">
+                        <span class="emoji">🌐</span> 全球方面
+                    </div>
+                    <div class="block-sub">Global Division · 跨洲行动</div>
+
+                    <div class="force-item">
+                        <span class="force-name"><span class="acronym">GRG</span> 全球记录小组</span>
+                        <span class="force-status"><span class="dot-sm"></span> 记录中</span>
+                    </div>
+                    <div class="force-item">
+                        <span class="force-name"><span class="acronym">GSRG</span> 全球科研小组</span>
+                        <span class="force-status"><span class="dot-sm"></span> 研究中</span>
+                    </div>
+                    <div class="force-item">
+                        <span class="force-name"><span class="acronym">GRT</span> 全球救助小队</span>
+                        <span class="force-status"><span class="dot-sm"></span> 行动中</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BELIEFS ===== -->
+    <section id="beliefs">
+        <div class="container">
+            <div class="fade-up" style="text-align: center;">
+                <span class="section-label">✦ 我们的信念</span>
+                <h2 class="section-title">经济 · 人力 · <span class="gold">信念</span></h2>
+                <div class="section-divider" style="margin-left: auto; margin-right: auto;"></div>
+                <p class="section-sub" style="margin-left: auto; margin-right: auto;">
+                    我们拥有经济、人力与信念，这是我们守护龙族、引领人类的基石。
+                </p>
+            </div>
+
+            <div class="beliefs-grid">
+                <div class="belief-card fade-up delay-1">
+                    <span class="belief-icon">💰</span>
+                    <h3>我们拥有经济</h3>
+                    <p>独立的资金体系，确保科研与救助行动不受外部干扰，持续运转。</p>
+                </div>
+                <div class="belief-card fade-up delay-2">
+                    <span class="belief-icon">👥</span>
+                    <h3>我们拥有人力</h3>
+                    <p>汇聚全球顶尖龙类学家、生态专家与极地行动人员，专业专注。</p>
+                </div>
+                <div class="belief-card fade-up delay-3">
+                    <span class="belief-icon">🔥</span>
+                    <h3>我们拥有信念</h3>
+                    <p>守护龙族，引领人类。这份信念驱动我们跨越极地与国界。</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 48px; font-family: var(--font-display); letter-spacing: 4px; font-size: 1.2rem; color: var(--gold);">
+                Trust us.
+                <span style="display: block; font-size: 0.8rem; color: var(--text-muted); letter-spacing: 6px; margin-top: 4px;">
+                    龙族由我们守护 · 人类由我们引领
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section id="cta">
+        <div class="container">
+            <div class="cta-content fade-up">
+                <span class="section-label">🤝 加入我们</span>
+                <h2>赞助 <span class="gold">DRG</span></h2>
+                <p>
+                    您的支持将帮助更多龙类回归家园，让全球龙类保护网络更加坚实。
+                    每一份赞助都直接用于龙类救助与栖息地保护。
+                </p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-primary">✦ 赞助我们</a>
+                    <a href="#" class="btn btn-outline">了解集团详情</a>
+                </div>
+                <div class="cta-links">
+                    <a href="#">httyG://DRG%.tokh</a>
+                    <a href="#">httyG://donation%.tokh</a>
+                    <a href="#">httyG://protect%.tokh</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">DRG · 龙类研究集团</div>
+                <div class="footer-divider"></div>
+                <p>© 2026 Dragon Research Group · 独立 · 全球 · 龙族守护</p>
+                <p style="font-size: 0.7rem; color: var(--text-muted); opacity: 0.5;">
+                    总部 · 加拿大群岛 · 北美洲北部
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // ---- 导航菜单切换 ----
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        navToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        // 点击导航链接后关闭菜单（移动端）
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // ---- 滚动时导航栏背景变化 ----
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ---- 数字滚动动画 ----
+        const statNumbers = document.querySelectorAll('.stat-number');
+
+        const animateNumbers = (entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-count'), 10);
+                    let current = 0;
+                    const increment = Math.ceil(target / 60);
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        el.textContent = current;
+                    }, 20);
+                    // 停止监听
+                    observer.unobserve(el);
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(animateNumbers, {
+            threshold: 0.5,
+        });
+
+        statNumbers.forEach(el => observer.observe(el));
+
+        // ---- 滚动渐入动画 (Intersection Observer) ----
+        const fadeElements = document.querySelectorAll('.fade-up');
+
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px',
+        });
+
+        fadeElements.forEach(el => fadeObserver.observe(el));
+
+        // ---- 平滑锚点滚动 ----
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const offsetTop = target.getBoundingClientRect().top + window.pageYOffset -
+                        parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height'),
+                        10) - 12;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth',
+                    });
+                }
+            });
+        });
+
+        // ---- 控制台彩蛋 ----
+        console.log('%c🐉 DRG · 龙类研究集团', 'font-size: 20px; font-weight: bold; color: #c9a84c;');
+        console.log('%c龙族由我们守护 · 人类由我们引领', 'font-size: 14px; color: #b8b0a4;');
+        console.log('%cTrust us.', 'font-size: 16px; color: #e8d5a3;');
+    </script>
+
+</body>
+</html>
